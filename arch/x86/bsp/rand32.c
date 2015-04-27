@@ -38,6 +38,8 @@ was provided to allow testing of kernel stack canaries on a BSP that does not
 (yet) provide a random number generator.
 */
 
+#include <nanokernel.h>
+#include <nanokernel/cpu.h>
 #include <drivers/rand32.h>
 
 #if defined(CONFIG_TEST_RANDOM_GENERATOR)
@@ -65,20 +67,9 @@ void _Rand32Init(void)
  * RETURNS: a 32-bit number
  */
 
-#if defined(__GNUC__)
 uint32_t _Rand32Get(void)
 {
-	uint32_t rv;
-
-	__asm__ volatile("rdtsc" : "=a"(rv) :  : "%edx");
-
-	return rv;
+	return _do_read_cpu_timestamp32();
 }
-#elif defined(__DCC__)
-__asm volatile uint32_t _Rand32Get(void)
-{
-	% !"ax", "dx" rdtsc
-}
-#endif /* __GNUCC__/__DCC__ */
 
 #endif /* CONFIG_TEST_RANDOM_GENERATOR */
