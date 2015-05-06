@@ -32,6 +32,7 @@
 
 #define BT_L2CAP_CID_ATT		0x0004
 #define BT_L2CAP_CID_LE_SIG		0x0005
+#define BT_L2CAP_CID_SMP		0x0006
 
 struct bt_l2cap_hdr {
 	uint16_t len;
