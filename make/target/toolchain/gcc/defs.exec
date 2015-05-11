@@ -54,9 +54,6 @@ iQUIESCE_DOT_D =
 # Select the GNU compiler for the pre-processing tool
 vPP ?= ${vCPP}
 
-# Select the GNU compiler for linking the kernel
-vLD_K  = ${vCC}
-
 ifeq (${MAKE_RESTARTS},)
   ifeq (${MAKELEVEL},0)
     $(call q_info,Using GCC installed in '${iGCC_DIR}')
