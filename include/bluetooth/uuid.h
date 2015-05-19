@@ -65,4 +65,6 @@ struct bt_uuid {
 	};
 };
 
+int bt_uuid_cmp(const struct bt_uuid *u1, const struct bt_uuid *u2);
+
 #endif /* __BT_UUID_H */
