@@ -38,7 +38,7 @@
 #define FRAGMENTATION_H_
 
 struct fragmentation {
-  int (* fragment)(struct net_buf *buf, const uip_lladdr_t *localdest, void *ptr);
+  int (* fragment)(struct net_buf *buf, void *ptr);
   int (* reassemble)(struct net_mbuf *buf);
 };
 
