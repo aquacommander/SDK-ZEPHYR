@@ -32,6 +32,8 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include <bluetooth/conn.h>
+
 enum {
 	BT_CONN_DISCONNECTED,
 	BT_CONN_CONNECTED,
@@ -92,9 +94,3 @@ struct bt_conn *bt_conn_lookup_handle(uint16_t handle);
 
 /* Look up an existing connection by address */
 struct bt_conn *bt_conn_lookup_addr_le(const bt_addr_le_t *peer);
-
-/* Increment conn reference count */
-struct bt_conn *bt_conn_get(struct bt_conn *conn);
-
-/* Decrement conn reference count */
-void bt_conn_put(struct bt_conn *conn);
