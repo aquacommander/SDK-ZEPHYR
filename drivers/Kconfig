@@ -33,7 +33,10 @@
 
 menu "Device Drivers"
 
+
 source "drivers/simple/Kconfig"
+
+source "drivers/interrupt_controller/Kconfig"
 
 source "drivers/bluetooth/Kconfig"
 
