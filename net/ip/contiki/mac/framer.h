@@ -44,6 +44,7 @@
 #define FRAMER_H_
 
 #define FRAMER_FAILED -1
+#define FRAMER_FRAME_HANDLED -2
 
 struct framer {
 
