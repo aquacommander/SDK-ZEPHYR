@@ -40,14 +40,6 @@ for the ti_lm3s6965 platform.
 #include <device.h>
 #include <init.h>
 #include <board.h>
-#include <drivers/uart.h>
-
-
-#define RCGC1 *((volatile uint32_t *)0x400FE104)
-
-#define RCGC1_UART0_EN 0x00000001
-#define RCGC1_UART1_EN 0x00000002
-#define RCGC1_UART2_EN 0x00000004
 
 #ifdef CONFIG_RUNTIME_NMI
 extern void _NmiInit(void);
@@ -55,77 +47,6 @@ extern void _NmiInit(void);
 #else
 #define NMI_INIT()
 #endif
-
-#if defined(CONFIG_PRINTK) || defined(CONFIG_STDOUT_CONSOLE)
-
-/**
- *
- * @brief Initialize generic information for one UART
- *
- * @return N/A
- *
- */
-
-inline void uart_generic_info_init(struct uart_init_info *pInfo)
-{
-	pInfo->sys_clk_freq = SYSCLK_DEFAULT_IOSC_HZ;
-	pInfo->baud_rate = CONFIG_UART_CONSOLE_BAUDRATE;
-	/* Only supported in polling mode, but init all info fields */
-	pInfo->int_pri = CONFIG_UART_CONSOLE_INT_PRI;
-}
-
-/**
- *
- * @brief Initialize target-only console
- *
- * Only used for debugging.
- *
- * @return N/A
- *
- */
-
-#include <console/uart_console.h>
-
-static void consoleInit(void)
-{
-	struct uart_init_info info;
-
-	/* enable clock to UART0 */
-	RCGC1 |= RCGC1_UART0_EN;
-
-	uart_generic_info_init(&info);
-
-	uart_init(UART_CONSOLE_DEV, &info);
-
-	uart_console_init();
-}
-
-#else
-#define consoleInit()     \
-	do {/* nothing */ \
-	} while ((0))
-#endif /* defined(CONFIG_PRINTK) || defined(CONFIG_STDOUT_CONSOLE) */
-
-#if defined(CONFIG_BLUETOOTH)
-#if defined(CONFIG_BLUETOOTH_UART)
-#include <bluetooth/uart.h>
-#endif /* CONFIG_BLUETOOTH_UART */
-
-static void bluetooth_init(void)
-{
-#if defined(CONFIG_BLUETOOTH_UART)
-	/* Enable clock to UART1 */
-	RCGC1 |= RCGC1_UART1_EN;
-
-	/* General UART init */
-	bt_uart_init();
-#endif /* CONFIG_BLUETOOTH_UART */
-}
-#else /* CONFIG_BLUETOOTH */
-#define bluetooth_init()	\
-	do {/* nothing */	\
-	} while ((0))
-#endif /* CONFIG_BLUETOOTH */
 
 /**
  *
@@ -141,8 +62,6 @@ static void bluetooth_init(void)
 static int ti_lm3s6965_init(struct device *arg)
 {
 	ARG_UNUSED(arg);
-	consoleInit(); /* NOP if not needed */
-	bluetooth_init(); /* NOP if not needed */
 
 	/* Install default handler that simply resets the CPU
 	 * if configured in the kernel, NOP otherwise
