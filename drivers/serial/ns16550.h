@@ -42,4 +42,7 @@ struct uart_ns16550_dev_data_t {
 	uint8_t iir_cache;	/**< cache of IIR since it clears when read */
 };
 
+void ns16550_uart_port_init(struct device *,
+			    const struct uart_init_info * const);
+
 #endif /* _DRIVERS_UART_NS16550_H_ */
