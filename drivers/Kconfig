@@ -49,4 +49,6 @@ source "drivers/random/Kconfig"
 
 source "drivers/pci/Kconfig"
 
+source "drivers/spi/Kconfig"
+
 endmenu
