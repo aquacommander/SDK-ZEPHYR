@@ -53,4 +53,6 @@ source "drivers/pci/Kconfig"
 
 source "drivers/spi/Kconfig"
 
+source "drivers/i2c/Kconfig"
+
 endmenu
