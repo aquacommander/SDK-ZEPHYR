@@ -61,4 +61,6 @@ source "drivers/pwm/Kconfig"
 
 source "drivers/pinmux/Kconfig"
 
+source "drivers/adc/Kconfig"
+
 endmenu
