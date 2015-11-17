@@ -38,10 +38,6 @@ struct ipi_dummy_driver_data {
 	volatile struct ipi_dummy_regs regs;
 };
 
-struct ipi_dummy_config_info {
-	int sw_irq;
-};
-
 int ipi_dummy_init(struct device *d);
 
 #endif
