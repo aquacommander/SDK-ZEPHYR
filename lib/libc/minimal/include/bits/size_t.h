@@ -21,6 +21,14 @@
 #if !defined(__size_t_defined)
 #define __size_t_defined
 
+#ifdef __i386
+typedef unsigned long int size_t;
+#elif defined(__ARM_ARCH)
 typedef unsigned int size_t;
+#elif defined(__arc__)
+typedef unsigned int size_t;
+#else
+#error "The minimal libc library does not recognize the architecture!\n"
+#endif
 
 #endif
