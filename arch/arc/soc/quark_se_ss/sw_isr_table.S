@@ -45,7 +45,7 @@
  */
 .macro _isr_table_declare from, to
 	counter = \from
-	.rept (\to - \from + 1)
+	.rept (\to - \from)
 		_isr_table_entry_declare %counter
 		counter = counter + 1
 	.endr
@@ -61,4 +61,4 @@ _sw_isr_table:
 /*In ARC architecture, IRQ 0-15 are reserved for the system and are not
 assignable by the user, for that reason the isr table linker section
 start at IRQ 16*/
-_isr_table_declare 16 CONFIG_NUM_IRQS+15
+_isr_table_declare 16 CONFIG_NUM_IRQS
