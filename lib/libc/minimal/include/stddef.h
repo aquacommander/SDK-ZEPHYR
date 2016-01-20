@@ -20,11 +20,7 @@
 #define __INC_stddef_h__
 
 #include <bits/null.h>
-
-#if !defined(__size_t_defined)
-#define __size_t_defined
-typedef unsigned int  size_t;
-#endif
+#include <bits/size_t.h>
 
 #if !defined(__ptrdiff_t_defined)
 #define __ptrdiff_t_defined
