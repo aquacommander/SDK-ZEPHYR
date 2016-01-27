@@ -40,6 +40,7 @@
 #define __TC_UTILS_H__
 
 #include <stdint.h>
+#include <stddef.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -51,23 +52,45 @@ extern "C" {
 
 /**
  * @brief Copy the the buffer 'from' to the buffer 'to'.
+ * @return returns TC_SUCCESS (1)
+ *         returns TC_FAIL (0) if:
+ *                from_len > to_len.
  *
- * @return returns TC_FAIL (0) if:
- *         from_len > to_len.
+ * @param to OUT -- destination buffer
+ * @param to_len IN -- length of destination buffer
+ * @param from IN -- origin buffer
+ * @param from_len IN -- length of origin buffer
  */
 uint32_t _copy(uint8_t *to, uint32_t to_len,
 	       const uint8_t *from, uint32_t from_len);
 
 /**
  * @brief Set the value 'val' into the buffer 'to', 'len' times.
+ *
+ * @param to OUT -- destination buffer
+ * @param val IN -- value to be set in 'to'
+ * @param len IN -- number of times the value will be copied
  */
-void _set(uint8_t *to, uint8_t val, uint32_t len);
+void _set(void *to, uint8_t val, uint32_t len);
 
-/**
- * @brief This is an AES specific doubling function, which utilizes the
- * finite field used by AES.
+/*
+ * @brief AES specific doubling function, which utilizes
+ * the finite field used by AES.
+ * @return Returns a^2
+ *
+ * @param a IN/OUT -- value to be doubled
  */
 uint8_t _double_byte(uint8_t a);
+
+/*
+ * @brief Constant-time algorithm to compare if two sequences of bytes are equal
+ * @return Returns 0 if equal, and non-zero otherwise
+ *
+ * @param a IN -- sequence of bytes a
+ * @param b IN -- sequence of bytes b
+ * @param size IN -- size of sequences a and b
+ */
+int32_t _compare(const uint8_t *a, const uint8_t *b, size_t size);
 
 #ifdef __cplusplus
 }
