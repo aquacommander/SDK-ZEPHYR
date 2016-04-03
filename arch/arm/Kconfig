@@ -18,7 +18,7 @@
 
 choice
 	prompt "ARM SoC Selection"
-	default SOC_FSL_FRDM_K64F
+	default SOC_SERIES_KINETIS_K6X
 	depends on ARM
 
 	source "arch/arm/soc/*/Kconfig.soc"
