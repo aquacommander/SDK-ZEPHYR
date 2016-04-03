@@ -17,6 +17,9 @@
 
 if SOC_STM32F103RB
 
+config SOC
+	string
+	default stm32f103rb
 config SRAM_SIZE
        default 20
 
