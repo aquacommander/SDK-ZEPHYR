@@ -28,6 +28,8 @@ typedef unsigned long int size_t;
 typedef unsigned int size_t;
 #elif defined(__arc__)
 typedef unsigned int size_t;
+#elif defined(__NIOS2__)
+typedef unsigned int size_t;
 #else
 #error "The minimal libc library does not recognize the architecture!\n"
 #endif
