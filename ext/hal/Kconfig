@@ -16,7 +16,11 @@
 # limitations under the License.
 #
 
+# When adding new entries keep the list in alphabetical order
+
 menu "HALs"
+
+source "ext/hal/cmsis/Kconfig"
 
 source "ext/hal/qmsi/Kconfig"
 
