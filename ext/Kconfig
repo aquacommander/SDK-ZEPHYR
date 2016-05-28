@@ -20,4 +20,6 @@ menu "External Sources"
 
 source "ext/hal/Kconfig"
 
+source "ext/lib/crypto/Kconfig"
+
 endmenu
