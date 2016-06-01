@@ -33,4 +33,6 @@ config USB_DEBUG
 	help
 	This option enables the debug features for the USB device stack.
 
+source "usb/class/Kconfig"
+
 endif # USB_DEVICE_STACK
