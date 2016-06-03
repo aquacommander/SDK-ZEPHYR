@@ -22,4 +22,6 @@ source "ext/hal/Kconfig"
 
 source "ext/lib/crypto/Kconfig"
 
+source "ext/fs/Kconfig"
+
 endmenu
