@@ -14,5 +14,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+obj-$(CONFIG_ETH_KSDK) += fsl_enet.o
 obj-$(CONFIG_I2C_KSDK) += fsl_i2c.o
 obj-$(CONFIG_KSDK_RNGA) += fsl_rnga.o
