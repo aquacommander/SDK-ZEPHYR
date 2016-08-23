@@ -26,7 +26,7 @@
 
 static int aloha_radio_send(struct net_if *iface, struct net_buf *buf)
 {
-	uint8_t retries = CONFIG_NET_L2_IEEE802154_RADIO_ALOHA_TX_RETRIES;
+	uint8_t retries = CONFIG_NET_L2_IEEE802154_RADIO_TX_RETRIES;
 	struct ieee802154_context *ctx = net_if_l2_data(iface);
 	struct ieee802154_radio_api *radio =
 		(struct ieee802154_radio_api *)iface->dev->driver_api;
