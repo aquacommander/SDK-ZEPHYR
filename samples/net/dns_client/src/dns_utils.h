@@ -17,7 +17,6 @@
 #ifndef _DNS_UTILS_H_
 #define _DNS_UTILS_H_
 
-#include "app_buf.h"
 #include <stdint.h>
 
 int dns_print_msg_header(uint8_t *header, int size);
@@ -25,6 +24,5 @@ int dns_print_msg_query(uint8_t *qname, int qname_size, int qtype, int qclass);
 int dns_print_label(uint8_t *label, int size);
 int dns_print_readable_msg_label(int offset, uint8_t *buf, int size);
 int print_buf(uint8_t *buf, size_t size);
-int print_app_buf(struct app_buf_t *buf);
 
 #endif
