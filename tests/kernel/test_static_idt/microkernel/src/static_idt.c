@@ -47,12 +47,8 @@ NANO_CPU_INT_REGISTER(nanoIntStub, -1, -1, TEST_SOFT_INT, 0);
 
 static volatile int    excHandlerExecuted;
 static volatile int    intHandlerExecuted;
-/* Assume the spurious interrupt handler will execute and abort the task/fiber */
+/* Assume the spurious interrupt handler will execute and abort the task */
 static volatile int    spurHandlerAbortedThread = 1;
-
-#ifdef CONFIG_NANOKERNEL
-static char __stack fiberStack[512];
-#endif
 
 
 /**
@@ -141,22 +137,13 @@ int nanoIdtStubTest(void)
 
 /**
  *
- * @brief Task/fiber to test spurious handlers
+ * @brief Task to test spurious handlers
  *
  * @return 0
  */
 
-#ifdef CONFIG_MICROKERNEL
 void idtSpurTask(void)
-#else
-static void idtSpurFiber(int a1, int a2)
-#endif
 {
-#ifndef CONFIG_MICROKERNEL
-	ARG_UNUSED(a1);
-	ARG_UNUSED(a2);
-#endif /* !CONFIG_MICROKERNEL */
-
 	TC_PRINT("- Expect to see unhandled interrupt/exception message\n");
 
 	_trigger_spurHandler();
@@ -175,17 +162,12 @@ static void idtSpurFiber(int a1, int a2)
  * @return N/A
  */
 
-#ifdef CONFIG_MICROKERNEL
 void idtTestTask(void)
-#else
-void main(void)
-#endif
 {
 	int           rv;       /* return value from tests */
 	volatile int  error;    /* used to create a divide by zero error */
 
-	TC_START("Test Nanokernel static IDT tests");
-
+	TC_START("Starting static IDT tests");
 
 	TC_PRINT("Testing to see if IDT has address of test stubs()\n");
 	rv = nanoIdtStubTest();
@@ -227,14 +209,10 @@ void main(void)
 	}
 
 	/*
-	 * Start fiber/task to trigger the spurious interrupt handler
+	 * Start task to trigger the spurious interrupt handler
 	 */
 	TC_PRINT("Testing to see spurious handler executes properly\n");
-#ifdef CONFIG_MICROKERNEL
 	task_start(tSpurTask);
-#else
-	task_fiber_start(fiberStack, sizeof(fiberStack), idtSpurFiber, 0, 0, 5, 0);
-#endif
 	/*
 	 * The fiber/task should not run past where the spurious interrupt is
 	 * generated. Therefore spurHandlerAbortedThread should remain at 1.
