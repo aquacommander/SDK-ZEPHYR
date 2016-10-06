@@ -29,18 +29,6 @@ global variables for completeness sake.
 #include "test.h"
 
 
-#if defined(CONFIG_NANOKERNEL)
-/**
- *
- * @brief Main task entry point
- *
- * Entry point for nanokernel only builds.
- *
- * @return N/A
- */
-
-void main(void)
-#else
 /**
  *
  * @brief Regression test's entry point
@@ -49,7 +37,6 @@ void main(void)
  */
 
 void RegressionTaskEntry(void)
-#endif
 {
 	int  tcRC = TC_PASS;
 	int  i;
