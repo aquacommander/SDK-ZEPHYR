@@ -16,13 +16,15 @@
  * limitations under the License.
  */
 
-/*
-DESCRIPTION
-Measure boot time for both nanokernel and microkernel project which includes
-- from reset to kernel's _start
-- from _start to main()
-- from _start to task
-- from _start to idle (for microkernel)
+/**
+ * @file
+ * @brief Measure boot time for nanokernel project
+ *
+ * Measuring the boot time for the nanokernel project includes
+ *  1. From reset to kernel's __start
+ *  2. From __start to main()
+ *  3. From __start to task
+ *  4 From __start to idle
  */
 
 #include <zephyr.h>
@@ -41,38 +43,27 @@ void bootTimeTask(void)
 	uint64_t task_us;   /* begin of task timestamp in us	 */
 	uint64_t s_main_tsc; /* __start->main timestamp		 */
 	uint64_t s_task_tsc;  /*__start->task timestamp		 */
-#ifndef  CONFIG_NANOKERNEL
 	uint64_t idle_us;	/* begin of idle timestamp in us	 */
 	uint64_t s_idle_tsc;  /*__start->idle timestamp		 */
-#endif /* ! CONFIG_NANOKERNEL */
 
 	task_tsc = _NanoTscRead();
-#ifndef  CONFIG_NANOKERNEL
 	/* Go to sleep for 1 tick in order to timestamp when IdleTask halts. */
 	task_sleep(1);
-#endif /* ! CONFIG_NANOKERNEL */
 
 	_start_us = __start_tsc / CONFIG_CPU_CLOCK_FREQ_MHZ;
 	s_main_tsc = __main_tsc-__start_tsc;
 	main_us   = s_main_tsc / CONFIG_CPU_CLOCK_FREQ_MHZ;
 	s_task_tsc = task_tsc-__start_tsc;
 	task_us   = s_task_tsc / CONFIG_CPU_CLOCK_FREQ_MHZ;
-#ifndef  CONFIG_NANOKERNEL
 	s_idle_tsc = __idle_tsc-__start_tsc;
 	idle_us   =  s_idle_tsc / CONFIG_CPU_CLOCK_FREQ_MHZ;
-#endif
 
 	/* Indicate start for sanity test suite */
 	TC_START("Boot Time Measurement");
 
 	/* Only print lower 32bit of time result */
-#ifdef CONFIG_NANOKERNEL
-	TC_PRINT("NanoKernel Boot Result: Clock Frequency: %d MHz\n",
-			 CONFIG_CPU_CLOCK_FREQ_MHZ);
-#else	/* CONFIG_MICROKERNEL */
 	TC_PRINT("MicroKernel Boot Result: Clock Frequency: %d MHz\n",
 			 CONFIG_CPU_CLOCK_FREQ_MHZ);
-#endif
 	TC_PRINT("__start       : %d cycles, %d us\n",
 			 (uint32_t)(__start_tsc & 0xFFFFFFFFULL),
 			 (uint32_t) (_start_us  & 0xFFFFFFFFULL));
@@ -82,40 +73,14 @@ void bootTimeTask(void)
 	TC_PRINT("_start->task  : %d cycles, %d us\n",
 			 (uint32_t)(s_task_tsc & 0xFFFFFFFFULL),
 			 (uint32_t)  (task_us  & 0xFFFFFFFFULL));
-#ifndef  CONFIG_NANOKERNEL  /* CONFIG_MICROKERNEL */
 	TC_PRINT("_start->idle  : %d cycles, %d us\n",
 			 (uint32_t)(s_idle_tsc & 0xFFFFFFFFULL),
 			 (uint32_t)  (idle_us  & 0xFFFFFFFFULL));
 
-#endif
-
 	TC_PRINT("Boot Time Measurement finished\n");
 
-	// for sanity regression test utility.
+	/* for sanity regression test utility. */
 	TC_END_RESULT(TC_PASS);
 	TC_END_REPORT(TC_PASS);
 
 }
-
-#ifdef CONFIG_NANOKERNEL
-
-char __stack fiberStack[512];
-
-/**
- *
- * @brief Nanokernel entry point
- *
- * @return N/A
- */
-
-void main(void)
-{
-	/* record timestamp for nanokernel's main() function */
-	__main_tsc = _NanoTscRead();
-
-	/* create bootTime fibers */
-	task_fiber_start(fiberStack, 512,
-					 (nano_fiber_entry_t) bootTimeTask, 0, 0, 6, 0);
-}
-
-#endif /*  CONFIG_NANOKERNEL */
