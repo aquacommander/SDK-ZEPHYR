@@ -38,38 +38,30 @@
 #define IPM_THREAD 0
 #endif /* CONFIG_IPM_CONSOLE_RECEIVER && CONFIG_PRINTK*/
 
-#ifdef CONFIG_NANOKERNEL
-#define OBJ_LIST_NAME nano_sem
-#define OBJ_LIST_TYPE struct nano_sem
-/* We expect N_PHILOSPHERS fibers and:
- *	1 Background task
- *	1 The object monitor fiber
- *	1 IPM console fiber if enabled
+/* Must account for:
+ *	N Philosopher tasks
+ *	1 Object monitor task
+ *	1 Microkernel idle task
+ *	1 Microkernel server fiber
+ *	1 IPM console fiber
+ *
+ * Also have philosopher demo task, but it terminates early on during the test
+ * so we don't need to account for it.
  */
-#define DELTA_THREADS 2
 
-static inline int test_task_tracing(void)
-{
-	return 1;
-}
+#define TOTAL_FIBERS (1 + IPM_THREAD)
+#define TOTAL_TASKS (N_PHILOSOPHERS + 2)
+#define TOTAL_THREADS (TOTAL_FIBERS + TOTAL_TASKS)
 
-#else  /*CONFIG_MICROKERNEL*/
 #define OBJ_LIST_NAME micro_mutex
 #define OBJ_LIST_TYPE struct _k_mutex_struct
-/* We expect N_PHILOSPHERS tasks and:
- *	1 Phil demo task
- *	1 The object monitor task
- *	1 Task scheduler fiber
- *	1 IPM console fiber if enabled
- */
-#define DELTA_THREADS 3
 
 static inline int test_task_tracing(void)
 {
 	int obj_counter = 0;
-	struct k_task *task_list = NULL;
+	struct k_task *task_list =
+		(struct k_task *)SYS_TRACING_HEAD(struct k_task, micro_task);
 
-	task_list   = (struct k_task *)SYS_TRACING_HEAD(struct k_task, micro_task);
 	while (task_list != NULL) {
 		TC_PRINT("TASK ID: 0x%x, PRIORITY: %d, GROUP %d\n",
 			task_list->id, task_list->priority, task_list->group);
@@ -79,8 +71,7 @@ static inline int test_task_tracing(void)
 	}
 	TC_PRINT("TASK QUANTITY: %d\n", obj_counter);
 
-	/*k_server fiber does not have a k_task structure*/
-	if (obj_counter == N_PHILOSOPHERS + DELTA_THREADS - 1) {
+	if (obj_counter == TOTAL_TASKS) {
 		TC_END_RESULT(TC_PASS);
 		return 1;
 	}
@@ -88,8 +79,6 @@ static inline int test_task_tracing(void)
 	TC_END_RESULT(TC_FAIL);
 	return 0;
 }
-
-#endif  /*CONFIG_NANOKERNEL*/
 
 static inline int test_thread_monitor(void)
 {
@@ -105,12 +94,13 @@ static inline int test_thread_monitor(void)
 			TC_PRINT("FIBER: %p FLAGS: 0x%x\n",
 			thread_list, thread_list->flags);
 		}
-		thread_list = (struct tcs *)SYS_THREAD_MONITOR_NEXT(thread_list);
+		thread_list =
+			(struct tcs *)SYS_THREAD_MONITOR_NEXT(thread_list);
 		obj_counter++;
 	}
 	TC_PRINT("THREAD QUANTITY: %d\n", obj_counter);
 
-	if (obj_counter == N_PHILOSOPHERS + DELTA_THREADS + IPM_THREAD) {
+	if (obj_counter == TOTAL_THREADS) {
 		TC_END_RESULT(TC_PASS);
 		return 1;
 	}
@@ -130,11 +120,12 @@ void object_monitor(void)
 	obj_counter = 0;
 	obj_list   = SYS_TRACING_HEAD(OBJ_LIST_TYPE, OBJ_LIST_NAME);
 	while (obj_list != NULL) {
-		TC_PRINT("SEMAPHORE REF: %p\n", obj_list);
-		obj_list = SYS_TRACING_NEXT(OBJ_LIST_TYPE, OBJ_LIST_NAME, obj_list);
+		TC_PRINT("MUTEX REF: %p\n", obj_list);
+		obj_list = SYS_TRACING_NEXT(OBJ_LIST_TYPE, OBJ_LIST_NAME,
+						obj_list);
 		obj_counter++;
 	}
-	TC_PRINT("SEMAPHORE QUANTITY: %d\n", obj_counter);
+	TC_PRINT("MUTEX QUANTITY: %d\n", obj_counter);
 
 	if (obj_counter == N_PHILOSOPHERS) {
 		TC_END_RESULT(TC_PASS);
