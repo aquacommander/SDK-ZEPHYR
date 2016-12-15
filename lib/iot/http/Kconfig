@@ -20,8 +20,7 @@ config HTTP_PARSER
 	help
 	This option enables the http_parser library from nodejs.
 	This parser requires some string-related routines commonly
-	provided by a libc implementation. So, MINIMAL_LIBC_EXTENDED
-	can be used here to resolve all the required dependencies.
+	provided by a libc implementation.
 
 config HTTP_PARSER_STRICT
 	bool
