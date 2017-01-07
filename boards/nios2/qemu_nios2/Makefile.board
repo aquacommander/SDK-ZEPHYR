@@ -1,2 +1,5 @@
-FLASH_SCRIPT = nios2.sh
 
+DEBUG_SCRIPT = qemu.sh
+
+debugserver: QEMU_EXTRA_FLAGS += -s -S
+debugserver: qemu
