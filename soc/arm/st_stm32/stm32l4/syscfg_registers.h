@@ -4,23 +4,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#ifndef _STM32L4X_SYSCFG_REGISTERS_H_
-#define _STM32L4X_SYSCFG_REGISTERS_H_
+#ifndef _STM32_SYSCFG_REGISTERS_H_
+#define _STM32_SYSCFG_REGISTERS_H_
 
-#define STM32L4X_SYSCFG_EXTICR_PIN_MASK		7
+#include "../common/soc_syscfg_common.h"
 
 /* SYSCFG registers */
-struct stm32l4x_syscfg {
+struct stm32_syscfg {
 	u32_t memrmp;
 	u32_t cfgr1;
-	u32_t exticr1;
-	u32_t exticr2;
-	u32_t exticr3;
-	u32_t exticr4;
+	union syscfg_exticr exticr1;
+	union syscfg_exticr exticr2;
+	union syscfg_exticr exticr3;
+	union syscfg_exticr exticr4;
 	u32_t scsr;
 	u32_t cfgr2;
 	u32_t swpr;
 	u32_t skr;
 };
 
-#endif /* _STM32L4X_SYSCFG_REGISTERS_H_ */
+#endif /* _STM32_SYSCFG_REGISTERS_H_ */
