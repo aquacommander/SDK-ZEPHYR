@@ -72,3 +72,11 @@ macro(toolchain_cc_warning_dw_3)
     )
 
 endmacro()
+
+macro(toolchain_cc_warning_extended)
+
+  zephyr_cc_option(
+    -Wno-unused-but-set-variable
+    )
+
+endmacro()
