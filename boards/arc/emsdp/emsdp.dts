@@ -25,6 +25,20 @@
 };
 
 &uart0 {
-	status = "ok";
+	status = "okay";
 	current-speed = <115200>;
+};
+
+/ {
+	soc {
+
+		uart@f0004000 {
+			interrupts = <107 1>;
+		};
+
+		gpio@f0002000 {
+			interrupts = <85 1>;
+		};
+
+	};
 };
