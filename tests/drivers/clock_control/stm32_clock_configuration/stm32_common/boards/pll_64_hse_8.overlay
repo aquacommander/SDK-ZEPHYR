@@ -18,7 +18,6 @@
 &pll {
 	div-m = <1>;
 	mul-n = <16>;
-	div-p = <2>;
 	div-q = <2>;
 	div-r = <2>;
 	clocks = <&clk_hse>;
