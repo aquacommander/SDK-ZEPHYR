@@ -85,12 +85,11 @@
 						x="16.71" dy="1.2em" class="st4">host HW API </tspan><tspan x="22.5" dy="1.2em" class="st4">adaptation</tspan></text>		</g>
 		<g id="shape10-27" v:mID="10" v:groupContext="shape" transform="translate(237.722,-52.1873)">
 			<title>Sheet.10</title>
-			<desc>native POSIX arch</desc>
+			<desc>POSIX arch</desc>
 			<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
 			<v:textRect cx="48.189" cy="235.843" width="96.38" height="87.874"/>
 			<path d="M0 279.75 L85.04 279.78 L85 235.02 L96.2 235.02 L96.38 191.91 L0 191.91 L0 279.75 Z" class="st3"/>
-			<text x="15.17" y="225.94" class="st2" v:langID="6153"><v:paragraph v:horizAlign="1"/><v:tabList/>native POSIX<v:lf/><tspan
-						x="37.49" dy="1.2em" class="st4">arch</tspan><v:newlineChar/></text>		</g>
+			<text x="15.17" y="235.94" class="st2" v:langID="6153"><v:paragraph v:horizAlign="1"/><v:tabList/>POSIX arch</text>		</g>
 		<g id="shape11-31" v:mID="11" v:groupContext="shape" transform="translate(237.722,-142.896)">
 			<title>Sheet.11</title>
 			<path d="M0 279.78 L96.38 279.78 L96.38 259.94 L124.72 259.94 L124.72 237.26 L85.04 237.26 L0 237.26 L0 279.78 Z"
