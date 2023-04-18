@@ -18,7 +18,6 @@ CREATE_FLAG(flag_l2cap_connected);
 
 #define NUM_PERIPHERALS 6
 #define L2CAP_CHANS     NUM_PERIPHERALS
-#define INIT_CREDITS    10
 #define SDU_NUM         20
 #define SDU_LEN         3000
 #define NUM_SEGMENTS    10
@@ -220,8 +219,6 @@ int server_accept_cb(struct bt_conn *conn, struct bt_l2cap_chan **chan)
 	memset(le_chan, 0, sizeof(*le_chan));
 	le_chan->chan.ops = &ops;
 	le_chan->rx.mtu = SDU_LEN;
-	le_chan->rx.init_credits = INIT_CREDITS;
-	le_chan->tx.init_credits = INIT_CREDITS;
 	*chan = &le_chan->chan;
 
 	return 0;
@@ -403,8 +400,6 @@ static void connect_l2cap_channel(struct bt_conn *conn, void *data)
 
 	le_chan->chan.ops = &ops;
 	le_chan->rx.mtu = SDU_LEN;
-	le_chan->rx.init_credits = INIT_CREDITS;
-	le_chan->tx.init_credits = INIT_CREDITS;
 
 	UNSET_FLAG(flag_l2cap_connected);
 
