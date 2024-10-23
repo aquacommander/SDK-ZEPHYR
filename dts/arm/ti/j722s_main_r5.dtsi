@@ -10,6 +10,7 @@
 #include <arm/armv7-r.dtsi>
 #include <zephyr/dt-bindings/interrupt-controller/ti-vim.h>
 
+#include "j722s_mcu.dtsi"
 #include "j722s_main.dtsi"
 
 / {
