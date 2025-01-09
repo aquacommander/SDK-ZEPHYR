@@ -1,7 +1,7 @@
 .. _mps2_an385_board:
 
-ARM V2M MPS2
-############
+ARM V2M MPS2 AN385
+##################
 
 Overview
 ********
@@ -14,7 +14,7 @@ the following devices:
 - System Tick System Clock (SYSTICK)
 - Cortex-M System Design Kit UART
 
-.. image:: img/mps2_an385.jpg
+.. image:: img/mps2.jpg
      :align: center
      :alt: ARM V2M MPS2
 
