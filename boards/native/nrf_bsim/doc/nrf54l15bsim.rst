@@ -76,6 +76,8 @@ You can follow the instructions from the :ref:`nrf52_bsim board <nrf52bsim_build
 Simply change the board/target appropriately when building.
 
 
+.. _nrf54l15bsim_tz:
+
 TrustZone, TF-M and other security considerations
 *************************************************
 
